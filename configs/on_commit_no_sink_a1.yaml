@@ -1,0 +1,60 @@
+# A1: teacher-hidden adaptation; commit non-sink clean KV after each block.
+stage: a1
+teacher_checkpoint: checkpoints/causal-forcing/chunkwise/causal_forcing.pt
+teacher_weight_key: auto
+model_name: Wan2.1-T2V-1.3B
+data_root: data/wan21_adaptation/extracted
+logdir: logs/memory_adaptation/on_commit_no_sink/a1
+frames: 21
+latent_shape: [60, 104]
+text_length: 512
+num_frame_per_block: 3
+denoising_step_list: [1000, 750, 500, 250]
+seed: 42
+gradient_accumulation_steps: 4
+gradient_checkpointing: false
+max_steps: 200
+lr: 0.0001
+min_lr: 0.000005
+warmup_steps: 50
+beta1: 0.9
+beta2: 0.999
+weight_decay: 0.0
+grad_clip: 0.1
+log_every: 10
+val_every: 25
+val_samples: 2
+save_every: 200
+model_kwargs:
+  direct_memory: true
+  timestep_shift: 5.0
+  local_attn_size: 9
+  sink_size: 3
+  relative_rope: true
+  relative_rope_pmax: 21
+memory_kwargs:
+  enabled: true
+  type: direct
+  state_type: vda
+  num_layers: 30
+  num_heads: 12
+  head_dim: 128
+  update_granularity: chunk
+  write_policy: on_commit
+  write_sink: false
+  memory_recache: false
+  qk_feature_map: l2
+  value_activation: identity
+  decay_mode: none
+  vda_write_mode: learned_layer_exp
+  write_kappa: 0.000078125
+  exp_logit_clip: 10.0
+  vda_prior: learned_diag
+  output_projection: separate_random
+  output_gate: vdn
+  param_dtype: float32
+  bptt_clips: 1
+  encoder_lr_multiplier: 1.0
+  projection_lr_multiplier: 1.0
+  optimizer_lr_policy: config
+  offload_checkpoint_cpu: false

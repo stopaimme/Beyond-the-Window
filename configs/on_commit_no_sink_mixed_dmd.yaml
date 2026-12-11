@@ -1,0 +1,135 @@
+# A: GT prefix + random rollout depth; B: a complete independent streaming-switch episode.
+# At each boundary, a_probability selects A; otherwise select one complete B sequence.
+# The episode-selection probability is NOT an optimizer-update or compute ratio.
+generator_ckpt: logs/memory_adaptation/on_commit_no_sink/dmd_short/checkpoint_model_000400/model.pt
+init_from_ema: true
+allow_memory_recache_init: true
+lora_ckpt: null
+trainer: mixed_dmd
+train_recache_mode: full  # full | none; independent of memory_kwargs.memory_recache
+mixed_dmd:
+  latent_root: data/mira_wan21_45s_latents
+  caption_csv: data/mira_wan21_45s_latents/_metadata/miradata_v1_42k.csv
+  a_probability: 0.857141857
+  n_choices: [12, 21, 42, 81, 120, 159, 180]
+  k_choices: [0, 1, 2, 4]
+  max_episode_frames: 240
+  history_grad_frames: 21
+  memory_grad_clip: 1.0
+  max_data_retries: 32
+generator_fsdp_wrap_strategy: size
+real_score_fsdp_wrap_strategy: size
+fake_score_fsdp_wrap_strategy: size
+real_name: Wan2.1-T2V-14B
+fake_name: Wan2.1-T2V-1.3B
+ar_score:
+  enabled: false
+text_encoder_fsdp_wrap_strategy: size
+denoising_step_list: [1000, 750, 500, 250]
+warp_denoising_step: true
+ts_schedule: false
+num_train_timestep: 1000
+timestep_shift: 5.0
+guidance_scale: 3.0
+denoising_loss_type: flow
+mixed_precision: true
+seed: 42
+wandb_entity: null
+wandb_project: Beyond-the-Window-on-commit-mixed-dmd
+sharding_strategy: full
+fsdp_backward_prefetch: pre
+text_encoder_cpu_offload: false
+real_score_cpu_offload: true
+vae_cpu_offload: true
+activation_cpu_offload: false
+optimizer_low_memory: false
+empty_cache_between_phases: false
+memory_profile: true
+lr: 1.0e-05
+lr_critic: 2.0e-06
+beta1: 0.0
+beta2: 0.999
+beta1_critic: 0.0
+beta2_critic: 0.999
+data_path: prompts/vidprom_filtered_extended.txt
+switch_prompt_path: prompts/vidprom_filtered_extended_switch.txt
+batch_size: 1
+gradient_accumulation_steps: 2
+ema_weight: 0.99
+ema_start_step: 200
+total_batch_size: 16
+log_iters: 200
+max_checkpoints: 20
+max_iters: 5000
+negative_prompt: '色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走'
+dfake_gen_update_ratio: 5
+image_or_video_shape: [1, 240, 16, 60, 104]
+distribution_loss: dmd_switch
+global_sink: true
+gradient_checkpointing: true
+num_frame_per_block: 3
+context_noise: 0
+load_raw_video: false
+model_kwargs:
+  direct_memory: true
+  timestep_shift: 5.0
+  local_attn_size: 9
+  sink_size: 3
+  relative_rope: true
+  relative_rope_pmax: 21
+vis_interval: 200
+vis_ema: false
+vis_video_lengths: [240]
+vis_interactive:
+  prompt_path: inference/prompts/demo_60s_interactive.jsonl
+  seed: 42
+  switch_frame_indices: [42, 81, 120, 162, 201]
+val_batch_size: 1
+val_data_path: prompts/vidprom_filtered_extended.txt
+val_switch_prompt_path: prompts/vidprom_filtered_extended_switch.txt
+slice_last_frames: 21
+switch_mode: random_choice
+switch_choices: [21, 39, 57, 75, 93, 111, 129, 147, 165, 183, 201]
+streaming_training: true
+streaming_chunk_size: 21
+streaming_max_length: 240
+streaming_min_new_frame: 18
+train_first_chunk: true
+last_step_only: false
+adapter:
+  type: lora
+  rank: 256
+  alpha: 256
+  dropout: 0.0
+  dtype: bfloat16
+  apply_to_critic: true
+  verbose: true
+memory_kwargs:
+  enabled: true
+  type: direct
+  offload_checkpoint_cpu: false
+  state_type: vda
+  num_layers: 30
+  num_heads: 12
+  head_dim: 128
+  update_granularity: chunk
+  write_policy: on_commit
+  write_sink: false
+  memory_recache: true
+  qk_feature_map: l2
+  value_activation: identity
+  decay_mode: none
+  vda_write_mode: learned_layer_exp
+  write_kappa: 0.000078125
+  exp_logit_clip: 10.0
+  vda_prior: learned_diag
+  output_projection: separate_random
+  output_gate: vdn
+  param_dtype: float32
+  bptt_clips: 1
+  encoder_lr_multiplier: 1.0
+  projection_lr_multiplier: 0.2
+  optimizer_lr_policy: config
+  memory_recache_frames: 21
+  diagnostics_interval: 100
+  diagnostics_layers: [0, 15, 29]

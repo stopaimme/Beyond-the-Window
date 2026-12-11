@@ -1,0 +1,13 @@
+include README.md LICENSE requirements.txt train.py
+recursive-include docs *.md
+recursive-include assets *.png
+recursive-include configs *.yaml *.md
+recursive-include scripts *.py *.sh
+recursive-include inference *.py *.sh *.yaml *.txt *.jsonl
+recursive-include prompts *.txt *.json
+recursive-include example *.jsonl *.txt
+recursive-include tests *.py
+include wan/README.md wan/LICENSE.txt
+exclude prompts/vidprom_filtered_extended.txt prompts/vidprom_filtered_extended_switch.txt
+global-exclude *.pyc .DS_Store
+recursive-include project_page *.html *.css *.js *.png *.jpg *.mp4

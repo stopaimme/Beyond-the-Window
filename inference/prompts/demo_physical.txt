@@ -1,0 +1,1 @@
+A fixed side-view shot of a simple inclined ramp. A small red ball starts at the upper end of the ramp. The middle section of the ramp is completely hidden behind a wide opaque black panel, so only the upper and lower sections of the ramp are visible. Realistic materials, natural lighting, a single continuous shot, no camera movement.

@@ -1,0 +1,59 @@
+# Mixed-DMD evaluation: short EMA backbone plus trained live mixed LoRA and memory.
+denoising_step_list: [1000, 750, 500, 250]
+warp_denoising_step: true
+num_frame_per_block: 3
+model_name: Wan2.1-T2V-1.3B
+model_kwargs:
+  direct_memory: true
+  timestep_shift: 5.0
+  local_attn_size: 9
+  sink_size: 3
+  relative_rope: true
+  relative_rope_pmax: 21
+data_path: prompts/visual.txt
+output_folder: videos/best/mixed
+inference_iter: -1
+num_output_frames: 240
+use_ema: true
+seed: 42
+num_samples: 1
+save_with_index: true
+global_sink: true
+context_noise: 0
+allow_memory_recache_init: true
+generator_ckpt: checkpoints/beyond_window/short_dmd.pt
+lora_ckpt: checkpoints/beyond_window/mixed_dmd.pt
+adapter:
+  type: lora
+  rank: 256
+  alpha: 256
+  dropout: 0.0
+  dtype: bfloat16
+  verbose: false
+stream_decode:
+  chunk_size: 21
+  codec: libx264
+  quality: 8
+memory_kwargs:
+  enabled: true
+  type: direct
+  state_type: vda
+  num_layers: 30
+  num_heads: 12
+  head_dim: 128
+  update_granularity: chunk
+  write_policy: on_commit
+  write_sink: false
+  memory_recache: true
+  qk_feature_map: l2
+  value_activation: identity
+  decay_mode: none
+  vda_write_mode: learned_layer_exp
+  write_kappa: 0.000078125
+  exp_logit_clip: 10.0
+  vda_prior: learned_diag
+  output_projection: separate_random
+  output_gate: vdn
+  param_dtype: float32
+  bptt_clips: 1
+  memory_recache_frames: 21

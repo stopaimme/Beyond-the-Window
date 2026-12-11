@@ -1,0 +1,35 @@
+denoising_step_list: [1000, 750, 500, 250]
+warp_denoising_step: true
+num_frame_per_block: 3
+model_name: Wan2.1-T2V-1.3B
+model_kwargs:
+  direct_memory: true
+  local_kv_only: true
+  timestep_shift: 5.0
+  local_attn_size: 9
+  sink_size: 3
+  relative_rope: true
+  relative_rope_pmax: 21
+num_output_frames: 240
+use_ema: true
+seed: 42
+num_samples: 1
+global_sink: true
+context_noise: 0
+inference_recache_mode: full
+allow_memory_recache_init: false
+generator_ckpt: logs/ablations/no_memory/short/checkpoint_model_000400/model.pt
+lora_ckpt: logs/ablations/no_memory/long/checkpoint_model_001803/model.pt
+adapter:
+  type: lora
+  rank: 256
+  alpha: 256
+  dropout: 0.0
+  dtype: bfloat16
+  verbose: false
+stream_decode:
+  chunk_size: 21
+  codec: libx264
+  quality: 8
+memory_kwargs:
+  enabled: false
