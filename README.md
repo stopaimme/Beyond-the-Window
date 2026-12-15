@@ -1,11 +1,10 @@
 # Beyond-the-Window: Learning State Memory for Long-Horizon Streaming and Interactive Video Generation
 
-Hongze Chen<sup>1,*</sup>, Lunjie Zhu<sup>1,*</sup>, Xingtong Ge<sup>1</sup>, Runze Zhang<sup>2,†</sup>, Weikai Chen<sup>2</sup>, Keyang Luo<sup>2</sup>, Yingda Yin<sup>2</sup>, Xin Wang<sup>2</sup>, Jun Zhang<sup>1,†</sup>
+Hongze Chen<sup>1,&#42;</sup>, Lunjie Zhu<sup>1,&#42;</sup>, Xingtong Ge<sup>1</sup>, Runze Zhang<sup>2,†</sup>, Weikai Chen<sup>2</sup>,<br>Keyang Luo<sup>2</sup>, Yingda Yin<sup>2</sup>, Xin Wang<sup>2</sup>, Jun Zhang<sup>1,†</sup>
 
-<sup>1</sup>The Hong Kong University of Science and Technology · <sup>2</sup>LIGHTSPEED<br>
-<sup>*</sup>Equal contribution. <sup>†</sup>Corresponding authors.
+<sup>1</sup> The Hong Kong University of Science and Technology · <sup>2</sup> LIGHTSPEED<br><sup>&#42;</sup> Equal contribution. &nbsp; <sup>†</sup> Corresponding authors.
 
-[Paper]() | [Project Page](project_page/index.html) | [Model Weights](https://huggingface.co/BackRabb1t/Beyond-the-Window)
+<a title="Paper link coming soon"><img src="assets/paper.svg" alt="Paper (coming soon)"></a> &nbsp; [![Project Page](assets/project-page.svg)](project_page/index.html) &nbsp; [![Hugging Face Models](assets/hf-models.svg)](https://huggingface.co/BackRabb1t/Beyond-the-Window)
 
 BeST complements a bounded local KV cache with recurrent state memory for long-horizon streaming and interactive video generation.
 
@@ -17,6 +16,7 @@ Long-horizon video generation requires remembering more than the recent past. Au
 
 ## Table of Contents
 
+- [Qualitative Comparisons](#qualitative-comparisons)
 - [Installation](#installation)
 - [Inference](#inference)
 - [Training](#training)
@@ -24,6 +24,16 @@ Long-horizon video generation requires remembering more than the recent past. Au
 - [Citation](#citation)
 - [Acknowledgements](#acknowledgements)
 - [License](#license)
+
+## Qualitative Comparisons
+
+**Single prompt · 30 seconds.** Follow the rover’s white chassis, solar panels and wheels as the camera moves across the Martian landscape. Each column shows a frame from a five-second interval.
+
+![A Mars rover over 30 seconds, comparing LongLive, MemFlow, Rolling Forcing, Echo-Infinity and BeST (Ours).](assets/long-comparison.png)
+
+**Interactive generation · 60 seconds.** A visitor brings a broken music box to a watchmaker. Across six prompts, look for the same two people and workshop as the watchmaker opens, repairs and winds the box. Red text highlights new instructions.
+
+![Six stages of the watchmaker scene, comparing LongLive, MemFlow, Echo-Infinity and BeST (Ours).](assets/interactive-comparison.png)
 
 ## Installation
 
@@ -144,4 +154,4 @@ We thank [Wan2.1](https://github.com/Wan-Video/Wan2.1), [Self Forcing](https://g
 
 ## License
 
-Our contributions are licensed under the [Apache-2.0 license](LICENSE).
+Our original code is licensed under [Apache-2.0](LICENSE). Third-party components retain their own licenses. In particular, the LongLive backbones [causal_model.py](wan/modules/causal_model.py) and [causal_model_infinity.py](wan/modules/causal_model_infinity.py) carry [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) notices. Please observe the noncommercial and share-alike terms when using or adapting these components. Model weights and datasets have separate terms.

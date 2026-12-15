@@ -1,6 +1,6 @@
 include README.md LICENSE requirements.txt train.py
 recursive-include docs *.md
-recursive-include assets *.png
+recursive-include assets *.png *.svg
 recursive-include configs *.yaml *.md
 recursive-include scripts *.py *.sh
 recursive-include inference *.py *.sh *.yaml *.txt *.jsonl

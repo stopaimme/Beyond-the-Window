@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="32" viewBox="0 0 125 32" role="img" aria-label="HF Models">
+  <title>HF Models</title>
+  <rect width="125" height="32" rx="6" fill="#303744"/>
+  <g transform="translate(7 4) scale(.85)" fill="none" stroke="white" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><g stroke="none"><circle cx="15" cy="13" r="11" fill="#ffcf42"/><g fill="#442b19"><circle cx="11" cy="10" r="1.4"/><circle cx="19" cy="10" r="1.4"/><path d="M10 14Q15 16.5 20 14Q15 24 10 14"/></g><path fill="#ffcf42" stroke="#d99520" stroke-width=".8" d="M3 15q-2 0 0 5l5 5q5 2 5-1l-3-5-3-2 1 3z M27 15q2 0 0 5l-5 5q-5 2-5-1l3-5 3-2-1 3z"/></g></g>
+  <text x="39" y="21" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="white">HF Models</text>
+</svg>
