@@ -55,14 +55,7 @@ def scan_tree(root, forbidden=()):
         size += len(data)
         findings.extend(scan_bytes(data, str(rel), forbidden))
         findings.extend(scan_bytes(str(rel).encode(), "filename", forbidden))
-        # The bundled project page intentionally distributes demonstration videos.
-        project_video = (
-            rel.parts[:3] == ("project_page", "static", "videos")
-            and path.suffix.lower() == ".mp4"
-        )
-        if len(data) > 5 * 1024 * 1024 or (
-            path.suffix.lower() in ASSET_SUFFIXES and not project_video
-        ):
+        if len(data) > 5 * 1024 * 1024 or path.suffix.lower() in ASSET_SUFFIXES:
             findings.append({"location": str(rel), "rule": "unexpected-release-asset"})
         if path.name == ".env" or (path.name.startswith(".env.") and path.name != ".env.example"):
             findings.append({"location": str(rel), "rule": "environment-file"})
