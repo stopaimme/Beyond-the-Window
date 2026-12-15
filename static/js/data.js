@@ -115,45 +115,6 @@ window.BEST_DATA = {
  ],
  "interactive": [
   {
-   "id": "case1",
-   "title": "The Watchmaker",
-   "prompts": [
-    "A watchmaker, an elderly man with a magnifying eyepiece, is hunched over a workbench in a cluttered, charming workshop, meticulously assembling the tiny gears of a pocket watch. The shop is filled with ticking clocks.",
-    "The watchmaker assembling a pocket watch in his cluttered workshop is visited by a young woman who brings him a beautiful, but broken, antique music box. She places it gently on the counter.",
-    "The watchmaker and the young woman are in the cluttered workshop. He puts down the pocket watch and examines the broken music box, his experienced hands tracing its intricate design. The sound of ticking clocks fills the air.",
-    "The watchmaker in his cluttered workshop carefully opens the back of the music box, revealing a complex and damaged mechanism. The young woman watches with a hopeful expression. The ticking is a constant rhythm.",
-    "The watchmaker in his cluttered workshop, using his tiny tools, begins the delicate work of repairing the music box. The young woman watches, fascinated, as he realigns a tiny gear. The ticking clocks mark the passage of time.",
-    "The watchmaker finishes the repair and gently winds the key. The antique music box begins to play a beautiful, clear melody. The young woman's face lights up with joy, and the watchmaker smiles, satisfied with his work in the cluttered workshop."
-   ],
-   "segment": 10,
-   "videos": [
-    {
-     "key": "ours",
-     "label": "Ours",
-     "src": "static/videos/interactive/case1__ours.mp4",
-     "poster": "static/videos/interactive/case1__ours.jpg"
-    },
-    {
-     "key": "longlive",
-     "label": "LongLive",
-     "src": "static/videos/interactive/case1__longlive.mp4",
-     "poster": "static/videos/interactive/case1__longlive.jpg"
-    },
-    {
-     "key": "memflow",
-     "label": "MemFlow",
-     "src": "static/videos/interactive/case1__memflow.mp4",
-     "poster": "static/videos/interactive/case1__memflow.jpg"
-    },
-    {
-     "key": "echo",
-     "label": "Echo-Infinity",
-     "src": "static/videos/interactive/case1__echo.mp4",
-     "poster": "static/videos/interactive/case1__echo.jpg"
-    }
-   ]
-  },
-  {
    "id": "case3",
    "title": "Texas Hold'em",
    "prompts": [
@@ -189,6 +150,45 @@ window.BEST_DATA = {
      "label": "Echo-Infinity",
      "src": "static/videos/interactive/case3__echo.mp4",
      "poster": "static/videos/interactive/case3__echo.jpg"
+    }
+   ]
+  },
+  {
+   "id": "case1",
+   "title": "The Watchmaker",
+   "prompts": [
+    "A watchmaker, an elderly man with a magnifying eyepiece, is hunched over a workbench in a cluttered, charming workshop, meticulously assembling the tiny gears of a pocket watch. The shop is filled with ticking clocks.",
+    "The watchmaker assembling a pocket watch in his cluttered workshop is visited by a young woman who brings him a beautiful, but broken, antique music box. She places it gently on the counter.",
+    "The watchmaker and the young woman are in the cluttered workshop. He puts down the pocket watch and examines the broken music box, his experienced hands tracing its intricate design. The sound of ticking clocks fills the air.",
+    "The watchmaker in his cluttered workshop carefully opens the back of the music box, revealing a complex and damaged mechanism. The young woman watches with a hopeful expression. The ticking is a constant rhythm.",
+    "The watchmaker in his cluttered workshop, using his tiny tools, begins the delicate work of repairing the music box. The young woman watches, fascinated, as he realigns a tiny gear. The ticking clocks mark the passage of time.",
+    "The watchmaker finishes the repair and gently winds the key. The antique music box begins to play a beautiful, clear melody. The young woman's face lights up with joy, and the watchmaker smiles, satisfied with his work in the cluttered workshop."
+   ],
+   "segment": 10,
+   "videos": [
+    {
+     "key": "ours",
+     "label": "Ours",
+     "src": "static/videos/interactive/case1__ours.mp4",
+     "poster": "static/videos/interactive/case1__ours.jpg"
+    },
+    {
+     "key": "longlive",
+     "label": "LongLive",
+     "src": "static/videos/interactive/case1__longlive.mp4",
+     "poster": "static/videos/interactive/case1__longlive.jpg"
+    },
+    {
+     "key": "memflow",
+     "label": "MemFlow",
+     "src": "static/videos/interactive/case1__memflow.mp4",
+     "poster": "static/videos/interactive/case1__memflow.jpg"
+    },
+    {
+     "key": "echo",
+     "label": "Echo-Infinity",
+     "src": "static/videos/interactive/case1__echo.mp4",
+     "poster": "static/videos/interactive/case1__echo.jpg"
     }
    ]
   },
@@ -392,51 +392,6 @@ window.BEST_DATA = {
    ]
   },
   {
-   "id": "case2",
-   "title": "Autumn Park Bench",
-   "prompts": [
-    "A woman with glasses and a scarf is sitting on a park bench, deeply engrossed in a thick novel. It is autumn, and colorful leaves are scattered on the ground around her. The park is quiet and peaceful.",
-    "The woman reading a book on the park bench is approached by a man with a kind smile, holding a single, beautiful daisy. He seems hesitant to interrupt her. The autumn leaves swirl around his feet.",
-    "The woman on the park bench looks up from her book, surprised, as the man with the kind smile offers her the daisy. She smiles back, her cheeks flushing slightly. The park is bathed in soft afternoon light.",
-    "The woman on the park bench accepts the daisy from the man and tucks it into the pages of her book as a bookmark. He asks if he can sit down, and she nods. The autumn air is crisp.",
-    "The woman and the man sit together on the park bench, her book now closed. They are talking and laughing, their conversation easy and natural. The fallen leaves create a colorful carpet around them.",
-    "The woman and the man are walking together through the park, leaving the bench and the forgotten book behind. They continue to talk, their shoulders occasionally brushing, as the autumn sun begins to set."
-   ],
-   "segment": 10,
-   "videos": [
-    {
-     "key": "ours",
-     "label": "Ours",
-     "src": "static/videos/interactive/case2__ours.mp4",
-     "poster": "static/videos/interactive/case2__ours.jpg"
-    },
-    {
-     "key": "identity",
-     "label": "Identity + decay",
-     "src": "static/videos/ablation-interactive/case2__identity.mp4",
-     "poster": "static/videos/ablation-interactive/case2__identity.jpg"
-    },
-    {
-     "key": "no-memory",
-     "label": "w/o memory",
-     "src": "static/videos/ablation-interactive/case2__no-memory.mp4",
-     "poster": "static/videos/ablation-interactive/case2__no-memory.jpg"
-    },
-    {
-     "key": "no-adaptation",
-     "label": "w/o adaptation",
-     "src": "static/videos/ablation-interactive/case2__no-adaptation.mp4",
-     "poster": "static/videos/ablation-interactive/case2__no-adaptation.jpg"
-    },
-    {
-     "key": "no-mixed",
-     "label": "w/o mixed DMD",
-     "src": "static/videos/ablation-interactive/case2__no-mixed.mp4",
-     "poster": "static/videos/ablation-interactive/case2__no-mixed.jpg"
-    }
-   ]
-  },
-  {
    "id": "case3",
    "title": "Texas Hold'em",
    "prompts": [
@@ -478,6 +433,51 @@ window.BEST_DATA = {
      "label": "w/o mixed DMD",
      "src": "static/videos/ablation-interactive/case3__no-mixed.mp4",
      "poster": "static/videos/ablation-interactive/case3__no-mixed.jpg"
+    }
+   ]
+  },
+  {
+   "id": "case2",
+   "title": "Autumn Park Bench",
+   "prompts": [
+    "A woman with glasses and a scarf is sitting on a park bench, deeply engrossed in a thick novel. It is autumn, and colorful leaves are scattered on the ground around her. The park is quiet and peaceful.",
+    "The woman reading a book on the park bench is approached by a man with a kind smile, holding a single, beautiful daisy. He seems hesitant to interrupt her. The autumn leaves swirl around his feet.",
+    "The woman on the park bench looks up from her book, surprised, as the man with the kind smile offers her the daisy. She smiles back, her cheeks flushing slightly. The park is bathed in soft afternoon light.",
+    "The woman on the park bench accepts the daisy from the man and tucks it into the pages of her book as a bookmark. He asks if he can sit down, and she nods. The autumn air is crisp.",
+    "The woman and the man sit together on the park bench, her book now closed. They are talking and laughing, their conversation easy and natural. The fallen leaves create a colorful carpet around them.",
+    "The woman and the man are walking together through the park, leaving the bench and the forgotten book behind. They continue to talk, their shoulders occasionally brushing, as the autumn sun begins to set."
+   ],
+   "segment": 10,
+   "videos": [
+    {
+     "key": "ours",
+     "label": "Ours",
+     "src": "static/videos/interactive/case2__ours.mp4",
+     "poster": "static/videos/interactive/case2__ours.jpg"
+    },
+    {
+     "key": "identity",
+     "label": "Identity + decay",
+     "src": "static/videos/ablation-interactive/case2__identity.mp4",
+     "poster": "static/videos/ablation-interactive/case2__identity.jpg"
+    },
+    {
+     "key": "no-memory",
+     "label": "w/o memory",
+     "src": "static/videos/ablation-interactive/case2__no-memory.mp4",
+     "poster": "static/videos/ablation-interactive/case2__no-memory.jpg"
+    },
+    {
+     "key": "no-adaptation",
+     "label": "w/o adaptation",
+     "src": "static/videos/ablation-interactive/case2__no-adaptation.mp4",
+     "poster": "static/videos/ablation-interactive/case2__no-adaptation.jpg"
+    },
+    {
+     "key": "no-mixed",
+     "label": "w/o mixed DMD",
+     "src": "static/videos/ablation-interactive/case2__no-mixed.mp4",
+     "poster": "static/videos/ablation-interactive/case2__no-mixed.jpg"
     }
    ]
   }
