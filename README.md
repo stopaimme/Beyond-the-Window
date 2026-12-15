@@ -7,8 +7,6 @@ Hongze Chen<sup>1,*</sup>, Lunjie Zhu<sup>1,*</sup>, Xingtong Ge<sup>1</sup>, Ru
 
 [Paper]() | [Project Page](project_page/index.html) | [Model Weights](https://huggingface.co/BackRabb1t/Beyond-the-Window)
 
-Project-page source and demo videos are included in [`project_page/`](project_page/). Preview locally with `python -m http.server 8000 --directory project_page`, then open `http://localhost:8000`.
-
 BeST complements a bounded local KV cache with recurrent state memory for long-horizon streaming and interactive video generation.
 
 ![BeST teaser: long-video consistency and interactive generation compared with LongLive and MemFlow.](assets/teaser.png)
@@ -59,8 +57,6 @@ hf download BackRabb1t/Beyond-the-Window --local-dir checkpoints/beyond_window
 The configs select the matching `short_dmd.pt` and `mixed_dmd.pt` automatically.
 
 ## Inference
-
-The bundled examples use [Echo-Infinity's 5-second prompts](https://github.com/Echo-Team-Joy-Future-Academy-JD/Echo-Infinity/blob/main/inference/prompts/demo_5s.txt) and [LongLive's long and interactive prompts](https://github.com/NVlabs/LongLive/tree/main/LongLive1.0/example). Each command generates one video per input line. To try a single example, pass a one-line file to `--data_path`.
 
 ### 1. Short video (~5 s, 10 prompts)
 
