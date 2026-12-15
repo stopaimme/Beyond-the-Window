@@ -4,7 +4,7 @@ Hongze Chen<sup>1,&#42;</sup>, Lunjie Zhu<sup>1,&#42;</sup>, Xingtong Ge<sup>1</
 
 <sup>1</sup> The Hong Kong University of Science and Technology · <sup>2</sup> LIGHTSPEED<br><sup>&#42;</sup> Equal contribution. &nbsp; <sup>†</sup> Corresponding authors.
 
-<a title="Paper link coming soon"><img src="assets/paper.svg" alt="Paper (coming soon)"></a> &nbsp; [![Project Page](assets/project-page.svg)](project_page/index.html) &nbsp; [![Hugging Face Models](assets/hf-models.svg)](https://huggingface.co/BackRabb1t/Beyond-the-Window)
+<a title="Paper link coming soon"><img src="assets/paper.svg" alt="Paper (coming soon)"></a> &nbsp; [![Project Page](assets/project-page.svg)](https://stopaimme.github.io/Beyond-the-Window/) &nbsp; [![Hugging Face Models](assets/hf-models.svg)](https://huggingface.co/BackRabb1t/Beyond-the-Window)
 
 BeST complements a bounded local KV cache with recurrent state memory for long-horizon streaming and interactive video generation.
 
