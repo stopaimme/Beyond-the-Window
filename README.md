@@ -4,7 +4,7 @@ Hongze Chen<sup>1,&#42;</sup>, Lunjie Zhu<sup>1,&#42;</sup>, Xingtong Ge<sup>1</
 
 <sup>1</sup> The Hong Kong University of Science and Technology · <sup>2</sup> LIGHTSPEED<br><sup>&#42;</sup> Equal contribution. &nbsp; <sup>†</sup> Corresponding authors.
 
-<a title="Paper link coming soon"><img src="assets/paper.svg" alt="Paper (coming soon)"></a> &nbsp; [![Project Page](assets/project-page.svg)](https://stopaimme.github.io/Beyond-the-Window/) &nbsp; [![Hugging Face Models](assets/hf-models.svg)](https://huggingface.co/BackRabb1t/Beyond-the-Window)
+[![Paper](assets/paper.svg)](https://arxiv.org/pdf/2612.25314) &nbsp; [![Project Page](assets/project-page.svg)](https://stopaimme.github.io/Beyond-the-Window/) &nbsp; [![Hugging Face Models](assets/hf-models.svg)](https://huggingface.co/BackRabb1t/Beyond-the-Window)
 
 BeST complements a bounded local KV cache with recurrent state memory for long-horizon streaming and interactive video generation.
 
@@ -144,7 +144,11 @@ If you find this work useful, please cite:
 ```bibtex
 @misc{beyondthewindow,
   title  = {Beyond-the-Window: Learning State Memory for Long-Horizon Streaming and Interactive Video Generation},
-  author = {Hongze Chen and Lunjie Zhu and Xingtong Ge and Runze Zhang and Weikai Chen and Keyang Luo and Yingda Yin and Xin Wang and Jun Zhang}
+  author = {Hongze Chen and Lunjie Zhu and Xingtong Ge and Runze Zhang and Weikai Chen and Keyang Luo and Yingda Yin and Xin Wang and Jun Zhang},
+  year   = {2026},
+  eprint = {2612.25314},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/pdf/2612.25314}
 }
 ```
 
